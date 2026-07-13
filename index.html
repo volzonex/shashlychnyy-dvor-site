@@ -85,6 +85,8 @@
   .hrate .stars{color:var(--ember)}
   .header-cta{display:inline-flex}
   @media(max-width:940px){ .hnav .lnk{display:none} .header-cta{display:none} }
+  /* Telegram/in-app browsers: sticky+blur header "ползёт" при инерц. скролле — на мобиле делаем шапку статичной без блюра (CTA держит нижняя плашка) */
+  @media(max-width:860px){ header{position:static; background:var(--cream); backdrop-filter:none} }
 
   /* ---- hero split ---- */
   .hero{display:grid; grid-template-columns:1.02fr 1fr; min-height:calc(100vh - 62px); min-height:calc(100svh - 62px)}
