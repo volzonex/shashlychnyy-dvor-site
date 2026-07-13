@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  ШАШЛЫЧНЫЙ ДВОР - демо-сайт (сегмент: МЕДИУМ/конвейер, без премиум-пакета)
+  Характер: «мясо на углях, по-дворовому - сытно, тепло, для своих».
+  Оси дифференциации от последних 3 сайтов (Crystal / MYATA / GLAMUR - все ТЁМНЫЕ):
+   1. Hero: split (коал-панель текст | фото-мясо с ember-glow) vs full-bleed/scroll-scrub/ornament
+   2. Порядок: menu-led (что готовим сразу после hero)
+   3. Сетка: меню = прейскурант-список с точечным лидером, БЕЗ карточек N×M
+   4. Симметрия: жёсткая левая колонка, асимметрия
+   5. Форма: тёплые мягкие радиусы, толстые тёплые рамки (не фасетки, не орнамент)
+   6. Фото: тёплый full-bleed с ember-оверлеем
+   7. Движение: лёгкий reveal (конвейер, без тяжести)
+   8. CTA: нижняя «пилюля» на мобиле (WhatsApp-first)
+  Signature-приём: шампур-разделитель (SVG skewer с кусками мяса) между секциями + ember-glow.
+  Светлая тёплая база - сама по себе сильная дифференциация от 3 тёмных соседей.
+-->
+<title>Шашлычный двор - шашлык на углях, летняя терраса на Абая 198, Алматы</title>
+<meta name="description" content="Шашлычный двор на проспекте Абая, 198 в Алматы. Шашлык из баранины, говядины и курицы на углях, люля-кебаб, хачапури, летняя терраса. Рейтинг 4.3 на 2ГИС, 694 отзыва. Бронь стола в WhatsApp.">
+<link rel="canonical" href="https://shashlychnyy-dvor-site.vercel.app/">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Шашлычный двор - мясо на углях по-дворовому, Абая 198">
+<meta property="og:description" content="Шашлык из баранины, говядины и курицы на углях, люля-кебаб, хачапури, летняя терраса. Рейтинг 4.3 на 2ГИС. Бронь стола в WhatsApp за минуту.">
+<meta property="og:image" content="https://shashlychnyy-dvor-site.vercel.app/assets/hero.jpg">
+<meta property="og:url" content="https://shashlychnyy-dvor-site.vercel.app/">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#1E1B18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E1B18'/%3E%3Cline x1='5' y1='16' x2='27' y2='16' stroke='%23D2541E' stroke-width='2'/%3E%3Cpath d='M27 16 22 13 22 19Z' fill='%23D2541E'/%3E%3Cellipse cx='11' cy='16' rx='3.2' ry='2.6' fill='%23E07B3E'/%3E%3Cellipse cx='18' cy='16' rx='3.2' ry='2.6' fill='%238a4a2c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,800;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coal:#1E1B18; --coal2:#26221d; --coal3:#322b24;
+    --cream:#F4EBDD; --cream2:#efe1cf; --card:#fbf5ec;
+    --ember:#D2541E; --ember2:#e07b3e; --gold:#c9a25a;
+    --ink:#2a2521; --smoke:#7c7267; --line:rgba(42,37,33,.14);
+    --shadow:0 14px 40px -18px rgba(30,27,24,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Manrope',system-ui,sans-serif; font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  h1,h2,h3{font-family:'Bitter',Georgia,serif; font-weight:800; line-height:1.05; margin:0; letter-spacing:-.01em}
+  .wrap{width:min(1160px,100% - 40px); margin-inline:auto}
+  .eyebrow{font-family:'Bitter',serif; font-weight:600; font-style:italic; color:var(--ember); font-size:1rem; letter-spacing:.02em; margin:0 0 12px}
+
+  /* ---- skewer divider (signature) ---- */
+  .skewer{display:block; margin:0 auto; width:150px; height:26px}
+  .divider{padding:38px 0; text-align:center}
+  .divider.tight{padding:22px 0}
+
+  /* ---- buttons ---- */
+  .btn{display:inline-flex; align-items:center; gap:9px; font-family:'Manrope'; font-weight:700;
+       font-size:1rem; padding:15px 26px; border-radius:999px; cursor:pointer; border:0;
+       transition:transform .16s ease, box-shadow .16s ease; line-height:1}
+  .btn svg{width:19px; height:19px; flex:none}
+  .btn-wa{background:var(--ember); color:#fff; box-shadow:0 10px 24px -10px rgba(210,84,30,.75)}
+  .btn-wa:hover{transform:translateY(-2px); box-shadow:0 16px 30px -12px rgba(210,84,30,.85)}
+  .btn-ghost{background:transparent; color:var(--cream); border:1.5px solid rgba(244,235,221,.4)}
+  .btn-ghost:hover{border-color:var(--ember2); color:#fff}
+  .btn-dark{background:var(--coal); color:var(--cream)}
+  .btn-dark:hover{transform:translateY(-2px)}
+
+  /* ---- header ---- */
+  header{position:sticky; top:0; z-index:60; background:rgba(244,235,221,.9);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .hbar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 0}
+  .brand{display:flex; align-items:center; gap:11px}
+  .brand .mark{width:34px; height:34px; flex:none}
+  .brand b{font-family:'Bitter',serif; font-weight:800; font-size:1.12rem; letter-spacing:-.01em; color:var(--coal); line-height:1}
+  .brand small{display:block; font-family:'Manrope'; font-weight:600; font-size:.62rem; letter-spacing:.32em; text-transform:uppercase; color:var(--ember); margin-top:3px}
+  .hnav{display:flex; align-items:center; gap:26px}
+  .hnav a.lnk{font-weight:600; font-size:.95rem; color:var(--ink); opacity:.8}
+  .hnav a.lnk:hover{opacity:1; color:var(--ember)}
+  .hrate{display:flex; align-items:center; gap:7px; font-weight:700; font-size:.95rem}
+  .hrate .stars{color:var(--ember)}
+  .header-cta{display:inline-flex}
+  @media(max-width:940px){ .hnav .lnk{display:none} .header-cta{display:none} }
+
+  /* ---- hero split ---- */
+  .hero{display:grid; grid-template-columns:1.02fr 1fr; min-height:calc(100vh - 62px); min-height:calc(100svh - 62px)}
+  .hero-text{background:var(--coal); color:var(--cream); display:flex; flex-direction:column; justify-content:center;
+    padding:clamp(34px,5vw,74px); position:relative; overflow:hidden}
+  .hero-text::before{content:""; position:absolute; right:-30%; top:-20%; width:80%; height:80%;
+    background:radial-gradient(circle, rgba(210,84,30,.32), transparent 62%); filter:blur(8px); pointer-events:none}
+  .hero-text .inner{position:relative; z-index:2; max-width:560px}
+  .hero h1{font-size:clamp(2.5rem,6.4vw,4.5rem); color:var(--cream)}
+  .hero h1 .hot{color:var(--ember2); position:relative}
+  .hero .lead{font-size:clamp(1.05rem,1.6vw,1.24rem); color:#d8cbba; margin:22px 0 30px; max-width:44ch}
+  .hero-badges{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:34px}
+  .chip{display:inline-flex; align-items:center; gap:8px; background:rgba(244,235,221,.08);
+    border:1px solid rgba(244,235,221,.18); border-radius:999px; padding:9px 15px; font-size:.9rem; font-weight:600; color:var(--cream)}
+  .chip .stars{color:var(--ember2); letter-spacing:1px}
+  .chip b{color:#fff}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:14px}
+  .hero-media{position:relative; background:#0d0b0a}
+  .hero-media img{width:100%; height:100%; object-fit:cover; filter:saturate(1.05) contrast(1.03)}
+  .hero-media::after{content:""; position:absolute; inset:0;
+    background:radial-gradient(120% 90% at 65% 40%, rgba(210,84,30,.28), transparent 55%),
+               linear-gradient(90deg, rgba(30,27,24,.55), transparent 22%);
+    mix-blend-mode:multiply; pointer-events:none}
+  .hero-tag{position:absolute; left:0; bottom:26px; background:var(--ember); color:#fff; font-weight:700;
+    font-size:.9rem; padding:11px 20px 11px 22px; border-radius:0 999px 999px 0; box-shadow:var(--shadow)}
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr; min-height:0}
+    .hero-media{order:-1; height:44vh; min-height:280px}
+    .hero-text{padding:38px 22px 44px}
+    .hero-tag{bottom:auto; top:-19px}
+  }
+
+  /* ---- section base ---- */
+  section{padding:clamp(48px,7vw,88px) 0}
+  .sec-head{max-width:720px; margin-bottom:38px}
+  .sec-head h2{font-size:clamp(1.9rem,4.4vw,3rem); color:var(--coal)}
+  .sec-head p{color:var(--smoke); font-size:1.06rem; margin:14px 0 0}
+
+  /* ---- menu (прейскурант, без цен) ---- */
+  #menu{background:var(--cream)}
+  .menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 54px}
+  .mcat{padding-top:6px}
+  .mcat h3{font-family:'Bitter',serif; font-size:1.25rem; color:var(--ember); display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .mcat h3 svg{width:20px; height:20px; flex:none; color:var(--ember)}
+  .mrow{display:flex; align-items:baseline; gap:8px; padding:9px 0; border-bottom:1px dashed var(--line)}
+  .mrow:last-child{border-bottom:0}
+  .mrow .nm{font-weight:600; color:var(--ink)}
+  .mrow .dots{flex:1; border-bottom:1.5px dotted rgba(42,37,33,.24); transform:translateY(-4px)}
+  .mrow .pr{font-family:'Bitter',serif; font-style:italic; color:var(--smoke); font-size:.9rem; white-space:nowrap}
+  .menu-note{margin-top:30px; background:var(--card); border:1.5px solid var(--line); border-radius:18px;
+    padding:22px 24px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; box-shadow:var(--shadow)}
+  .menu-note p{margin:0; font-weight:600}
+  .menu-note span{color:var(--smoke); font-weight:500; font-size:.96rem}
+  @media(max-width:720px){ .menu-grid{grid-template-columns:1fr; gap:6px} .mcat{padding-top:18px} }
+
+  /* ---- gallery ---- */
+  #gallery{background:var(--coal); color:var(--cream)}
+  #gallery .sec-head h2{color:var(--cream)}
+  #gallery .sec-head p{color:#b9ab99}
+  .gal{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:200px; gap:12px}
+  .gal figure{margin:0; overflow:hidden; border-radius:16px; position:relative; background:#0d0b0a}
+  .gal img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease}
+  .gal figure:hover img{transform:scale(1.06)}
+  .gal .big{grid-column:span 2; grid-row:span 2}
+  .gal .tall{grid-row:span 2}
+  .gal figcaption{position:absolute; left:12px; bottom:11px; background:rgba(30,27,24,.72);
+    color:var(--cream); font-size:.78rem; font-weight:600; padding:5px 11px; border-radius:999px; backdrop-filter:blur(4px)}
+  @media(max-width:860px){ .gal{grid-template-columns:repeat(2,1fr); grid-auto-rows:150px} .gal .big{grid-column:span 2} }
+
+  /* ---- why ---- */
+  #why{background:var(--cream2)}
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .why-card{background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:30px 26px; box-shadow:var(--shadow)}
+  .why-card .ic{width:52px; height:52px; border-radius:14px; background:rgba(210,84,30,.1);
+    display:grid; place-items:center; margin-bottom:18px; color:var(--ember)}
+  .why-card .ic svg{width:26px; height:26px}
+  .why-card h3{font-size:1.24rem; color:var(--coal); margin-bottom:9px}
+  .why-card p{margin:0; color:var(--smoke); font-size:1rem}
+  @media(max-width:820px){ .why-grid{grid-template-columns:1fr} }
+
+  /* ---- reviews ---- */
+  #reviews{background:var(--cream)}
+  .rev-lead{background:var(--coal); color:var(--cream); border-radius:24px; padding:clamp(30px,4vw,48px);
+    position:relative; overflow:hidden; margin-bottom:20px}
+  .rev-lead::before{content:"“"; position:absolute; right:24px; top:-22px; font-family:'Bitter',serif;
+    font-size:12rem; color:rgba(210,84,30,.22); line-height:1}
+  .rev-lead .q{font-family:'Bitter',serif; font-size:clamp(1.4rem,2.7vw,2.1rem); font-weight:600; line-height:1.32; position:relative; z-index:2; max-width:20ch}
+  .rev-lead .who{margin-top:22px; display:flex; align-items:center; gap:13px}
+  .rev-lead .who .av{width:44px; height:44px; border-radius:50%; background:var(--ember); color:#fff;
+    display:grid; place-items:center; font-family:'Bitter',serif; font-weight:800; font-size:1.15rem; flex:none}
+  .rev-lead .who b{color:#fff; display:block}
+  .rev-lead .who small{color:#b9ab99}
+  .rev-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .rev{background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:24px 22px; box-shadow:var(--shadow)}
+  .rev .stars{color:var(--ember); font-size:.9rem; letter-spacing:1px}
+  .rev p{margin:12px 0 16px; font-size:.98rem; color:var(--ink)}
+  .rev .who{display:flex; align-items:center; gap:11px}
+  .rev .who .av{width:38px; height:38px; border-radius:50%; background:var(--coal2); color:var(--ember2);
+    display:grid; place-items:center; font-family:'Bitter',serif; font-weight:800; flex:none}
+  .rev .who b{font-size:.95rem}
+  .rev-all{text-align:center; margin-top:30px}
+  .rev-all a{font-weight:700; color:var(--ember); border-bottom:2px solid rgba(210,84,30,.35); padding-bottom:2px}
+  @media(max-width:820px){ .rev-grid{grid-template-columns:1fr} }
+
+  /* ---- terrace ---- */
+  #terrace{background:var(--coal); color:var(--cream)}
+  .terr{display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:center}
+  .terr .txt h2{color:var(--cream); font-size:clamp(1.9rem,4vw,2.7rem)}
+  .terr .txt p{color:#c6b8a6; margin:18px 0 26px}
+  .terr .pics{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .terr .pics img{border-radius:16px; height:100%; object-fit:cover; aspect-ratio:3/4}
+  .terr .pics img:first-child{grid-column:span 2; aspect-ratio:16/9}
+  @media(max-width:820px){ .terr{grid-template-columns:1fr; gap:26px} }
+
+  /* ---- find ---- */
+  #find{background:var(--cream)}
+  .find-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:34px; align-items:stretch}
+  .info-card{background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:32px 30px; box-shadow:var(--shadow)}
+  .info-row{display:flex; gap:15px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .info-row:last-of-type{border-bottom:0}
+  .info-row .ic{width:42px; height:42px; border-radius:12px; background:rgba(210,84,30,.1); color:var(--ember);
+    display:grid; place-items:center; flex:none}
+  .info-row .ic svg{width:21px; height:21px}
+  .info-row .lbl{font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--smoke); font-weight:700}
+  .info-row .val{font-weight:600; color:var(--ink)}
+  .info-row .val small{display:block; font-weight:500; color:var(--smoke); font-size:.9rem; margin-top:2px}
+  .map-wrap{border-radius:22px; overflow:hidden; border:1.5px solid var(--line); min-height:340px; box-shadow:var(--shadow)}
+  .map-wrap iframe{width:100%; height:100%; min-height:340px; border:0; filter:grayscale(.15) sepia(.12)}
+  .info-card .btn{margin-top:22px; width:100%; justify-content:center}
+  @media(max-width:820px){ .find-grid{grid-template-columns:1fr} }
+
+  /* ---- footer ---- */
+  footer{background:var(--coal); color:var(--cream); padding:54px 0 120px}
+  .foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:26px}
+  .foot .brand b{color:var(--cream)}
+  .foot p{color:#b0a394; font-size:.95rem; margin:14px 0 0; max-width:34ch}
+  .foot .fcol h4{font-family:'Bitter',serif; font-size:1rem; color:var(--ember2); margin:0 0 12px}
+  .foot .fcol a,.foot .fcol div{display:block; color:#c6b8a6; padding:4px 0; font-size:.95rem}
+  .foot .fcol a:hover{color:#fff}
+  .foot-bottom{margin-top:38px; padding-top:20px; border-top:1px solid rgba(244,235,221,.12);
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; color:#8a7f72; font-size:.85rem}
+
+  /* ---- mobile sticky pill + FAB ---- */
+  .book-bar{position:fixed; left:0; right:0; bottom:0; z-index:70; display:none;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(0deg, var(--coal) 72%, transparent); }
+  .book-bar a{display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+    background:var(--ember); color:#fff; font-weight:700; padding:15px; border-radius:14px; box-shadow:0 10px 26px -8px rgba(210,84,30,.8)}
+  .book-bar a svg{width:20px; height:20px}
+  .fab{position:fixed; right:18px; bottom:22px; z-index:65; width:58px; height:58px; border-radius:50%;
+    background:#25D366; display:grid; place-items:center; box-shadow:0 12px 28px -8px rgba(37,211,102,.7)}
+  .fab svg{width:31px; height:31px}
+  @media(max-width:860px){ .book-bar{display:block} .fab{bottom:84px; width:52px; height:52px} .fab svg{width:28px;height:28px} }
+
+  /* reveal */
+  .rv{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease}
+  .rv.in{opacity:1; transform:none}
+  @media(prefers-reduced-motion:reduce){ .rv{opacity:1; transform:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="#top" aria-label="Шашлычный двор">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1E1B18"/>
+        <line x1="5" y1="16" x2="27" y2="16" stroke="#D2541E" stroke-width="2"/>
+        <path d="M27 16 22 13 22 19Z" fill="#D2541E"/>
+        <ellipse cx="11" cy="16" rx="3.2" ry="2.6" fill="#e07b3e"/>
+        <ellipse cx="18" cy="16" rx="3.2" ry="2.6" fill="#8a4a2c"/>
+      </svg>
+      <span><b>Шашлычный двор</b><small>Абая 198 · Алматы</small></span>
+    </a>
+    <nav class="hnav">
+      <a class="lnk" href="#menu">Меню</a>
+      <a class="lnk" href="#gallery">Кухня</a>
+      <a class="lnk" href="#reviews">Отзывы</a>
+      <a class="lnk" href="#find">Как найти</a>
+      <span class="hrate"><span class="stars">★</span> 4.3 <span style="color:var(--smoke);font-weight:600">· 694 отзыва 2ГИС</span></span>
+      <a class="btn btn-wa header-cta" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB" target="_blank" rel="noopener">Забронировать стол</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div id="top"></div>
+<section class="hero" style="padding:0">
+  <div class="hero-text">
+    <div class="inner">
+      <p class="eyebrow">Кафе-шашлычная на Абая, 198</p>
+      <h1>Мясо на углях,<br><span class="hot">по-дворовому</span></h1>
+      <p class="lead">Шашлык из баранины, говядины и курицы, сочный люля-кебаб, горячее хачапури и летняя терраса. Сытно, тепло и как дома, для своих.</p>
+      <div class="hero-badges">
+        <span class="chip"><span class="stars">★★★★★</span> <b>4.3</b> · 694 отзыва на 2ГИС</span>
+        <span class="chip">Работаем каждый день до 01:00</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-wa" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%20%D0%B2%20%C2%AB%D0%A8%D0%B0%D1%88%D0%BB%D1%8B%D1%87%D0%BD%D0%BE%D0%BC%20%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%C2%BB" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.3.1.9-.1 1.4Z"/></svg>
+          Забронировать стол
+        </a>
+        <a class="btn btn-ghost" href="#menu">Смотреть меню</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="assets/hero.jpg" alt="Большое блюдо шашлыка и люля-кебаба на углях в Шашлычном дворе" width="1200" height="1600">
+    <span class="hero-tag">На живом огне, порции от души</span>
+  </div>
+</section>
+
+<div class="divider tight"><svg class="skewer" viewBox="0 0 150 26" aria-hidden="true">
+  <line x1="6" y1="13" x2="144" y2="13" stroke="#D2541E" stroke-width="1.6"/>
+  <path d="M144 13 135 9 135 17Z" fill="#D2541E"/>
+  <ellipse cx="52" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+  <ellipse cx="75" cy="13" rx="10" ry="7.5" fill="#a5542f"/>
+  <ellipse cx="98" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+</svg></div>
+
+<!-- ============ MENU ============ -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Что готовим</p>
+      <h2>Меню на живом огне</h2>
+      <p>Всё жарим на углях под заказ. Ниже, что чаще всего берут гости. Актуальный полный список и цены на сегодня подскажем в WhatsApp за минуту.</p>
+    </div>
+
+    <div class="menu-grid rv">
+      <div class="mcat">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h13M17 12l-3-2M17 12l-3 2" stroke-linecap="round"/><circle cx="7" cy="12" r="2"/><circle cx="11" cy="12" r="2"/></svg>Шашлык с мангала</h3>
+        <div class="mrow"><span class="nm">Шашлык из баранины</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Шашлык из говядины</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Шашлык из курицы</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Шашлык из шампиньонов</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Люля-кебаб</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Рёбрышки и крылышки на углях</span><span class="dots"></span><span class="pr">по меню</span></div>
+      </div>
+
+      <div class="mcat">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke-linecap="round"/></svg>Выпечка и хлеб</h3>
+        <div class="mrow"><span class="nm">Хачапури по-аджарски</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Хачапури с сыром</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Пицца</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Лаваш свежий</span><span class="dots"></span><span class="pr">по меню</span></div>
+      </div>
+
+      <div class="mcat">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15h16a8 8 0 0 0-16 0Z"/><path d="M6 19h12" stroke-linecap="round"/></svg>Салаты и закуски</h3>
+        <div class="mrow"><span class="nm">Салат из свежих томатов</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Цезарь с лососем</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Овощи на гриле</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Соусы к мясу</span><span class="dots"></span><span class="pr">по меню</span></div>
+      </div>
+
+      <div class="mcat">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h11v4a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V8Z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2" /><path d="M8 3v2M11 3v2M14 3v2" stroke-linecap="round"/></svg>Напитки</h3>
+        <div class="mrow"><span class="nm">Чай по-ташкентски</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Разливное пиво</span><span class="dots"></span><span class="pr">по меню</span></div>
+        <div class="mrow"><span class="nm">Лимонады и соки</span><span class="dots"></span><span class="pr">по меню</span></div>
+      </div>
+    </div>
+
+    <div class="menu-note rv">
+      <p>Полное меню и цены на сегодня</p>
+      <span>Напишите в WhatsApp, пришлём актуальный список и забронируем стол</span>
+      <a class="btn btn-dark" style="margin-left:auto" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%8B" target="_blank" rel="noopener">Меню в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><svg class="skewer" viewBox="0 0 150 26" aria-hidden="true">
+  <line x1="6" y1="13" x2="144" y2="13" stroke="#D2541E" stroke-width="1.6"/>
+  <path d="M144 13 135 9 135 17Z" fill="#D2541E"/>
+  <ellipse cx="52" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+  <ellipse cx="75" cy="13" rx="10" ry="7.5" fill="#a5542f"/>
+  <ellipse cx="98" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+</svg></div>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">С нашей кухни</p>
+      <h2>Как это выглядит на столе</h2>
+      <p>Настоящие фото блюд из Шашлычного двора. Никаких стоков, всё сняли гости и мы сами.</p>
+    </div>
+    <div class="gal rv">
+      <figure class="big"><img src="assets/assorti.jpg" loading="lazy" alt="Ассорти из люля-кебаба, хачапури и овощей на гриле"><figcaption>Ассорти с мангала</figcaption></figure>
+      <figure><img src="assets/shashlyk-khachapuri.jpg" loading="lazy" alt="Шашлык и хачапури на большом блюде"><figcaption>Шашлык и хачапури</figcaption></figure>
+      <figure class="tall"><img src="assets/lyulya-lavash.jpg" loading="lazy" alt="Люля-кебаб с лавашом и салатом из томатов"><figcaption>Люля-кебаб</figcaption></figure>
+      <figure><img src="assets/chicken-plate.jpg" loading="lazy" alt="Куриный шашлык на восточной тарелке"><figcaption>Курица на углях</figcaption></figure>
+      <figure><img src="assets/caesar.jpg" loading="lazy" alt="Цезарь с лососем"><figcaption>Цезарь с лососем</figcaption></figure>
+      <figure><img src="assets/chicken-tray.jpg" loading="lazy" alt="Большая порция куриного мяса на углях"><figcaption>Порции от души</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><svg class="skewer" viewBox="0 0 150 26" aria-hidden="true">
+  <line x1="6" y1="13" x2="144" y2="13" stroke="#D2541E" stroke-width="1.6"/>
+  <path d="M144 13 135 9 135 17Z" fill="#D2541E"/>
+  <ellipse cx="52" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+  <ellipse cx="75" cy="13" rx="10" ry="7.5" fill="#a5542f"/>
+  <ellipse cx="98" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+</svg></div>
+
+<!-- ============ WHY ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Почему сюда идут</p>
+      <h2>За чем возвращаются гости</h2>
+    </div>
+    <div class="why-grid rv">
+      <div class="why-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.6-9.3-9C1.3 9.4 2.6 6 6 6c2 0 3 1.3 3.7 2.3C10.7 7 12 6 14 6c3.4 0 4.7 3.4 3.3 6-2.3 4.4-9.3 9-9.3 9Z" stroke-linejoin="round"/></svg></div>
+        <h3>Вкусно, как дома</h3>
+        <p>Мясо маринуют и жарят под заказ, порции щедрые. Гости пишут «вкусно как дома» и приходят снова.</p>
+      </div>
+      <div class="why-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M5 20v-8m14 8v-8M4 12h16l-2-6H6l-2 6Z" stroke-linejoin="round"/><path d="M9 12v-2m6 2v-2" stroke-linecap="round"/></svg></div>
+        <h3>Летняя терраса</h3>
+        <p>Тёплая веранда под гирляндами, приятная музыка на любой вкус и место для большой компании.</p>
+      </div>
+      <div class="why-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0" stroke-linecap="round"/><path d="M16 6.5a3 3 0 0 1 0 5.4M17.5 19a5 5 0 0 0-3-4.6" stroke-linecap="round"/></svg></div>
+        <h3>Свой персонал</h3>
+        <p>Встречают дружелюбно, не приходится ждать официантов часами. За обслуживание отдельно благодарят в отзывах.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><svg class="skewer" viewBox="0 0 150 26" aria-hidden="true">
+  <line x1="6" y1="13" x2="144" y2="13" stroke="#D2541E" stroke-width="1.6"/>
+  <path d="M144 13 135 9 135 17Z" fill="#D2541E"/>
+  <ellipse cx="52" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+  <ellipse cx="75" cy="13" rx="10" ry="7.5" fill="#a5542f"/>
+  <ellipse cx="98" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+</svg></div>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Отзывы гостей</p>
+      <h2>Что пишут на 2ГИС</h2>
+      <p>Рейтинг 4.3 на основе 694 отзывов. Ниже, слова реальных гостей.</p>
+    </div>
+
+    <div class="rev-lead rv">
+      <p class="q">Очень хорошее заведение! Приятная атмосфера, дружелюбный персонал, вкусные шашлыки и салаты, наивкуснейшая пицца и хачапури.</p>
+      <div class="who"><span class="av">А</span><div><b>Александра Алимова</b><small>отзыв на 2ГИС</small></div></div>
+    </div>
+
+    <div class="rev-grid rv">
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Прекрасное место. Часто сидим с друзьями. Шашлык классный, обслуживание тоже, не приходится ждать часами официантов. Спасибо за вкусный шашлык.</p>
+        <div class="who"><span class="av">Л</span><b>Ленчик Питинова</b></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Зашли с друзьями, вежливо встретили и проводили на летнюю террасу. Приятная атмосфера, приятная музыка на любой вкус.</p>
+        <div class="who"><span class="av">С</span><b>Саша</b></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Отлично отдохнули с друзьями, и цены приемлемые, а вкусно как дома. Постоянно бываем тут, всем советую.</p>
+        <div class="who"><span class="av">А</span><b>Аркадий Ким</b></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Отличное кафе, хорошая атмосфера. Персонал и кухня отлично. Каждый выходной там. Отличный бармен Александр.</p>
+        <div class="who"><span class="av">А</span><b>Алина Бугакова</b></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Отличная кухня. Персонал очень вежливый. Особая благодарность за отличное обслуживание. Обязательно придём сюда снова.</p>
+        <div class="who"><span class="av">Д</span><b>Динара Алимбаева</b></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Хорошее место, чтобы сесть большой компанией. Мясо на углях, тёплая веранда, всё по-домашнему. Вернёмся ещё.</p>
+        <div class="who"><span class="av">Г</span><b>Гость 2ГИС</b></div>
+      </div>
+    </div>
+
+    <div class="rev-all">
+      <a href="https://2gis.kz/almaty/firm/9429940000916118/tab/reviews" target="_blank" rel="noopener">Читать все 694 отзыва на 2ГИС →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><svg class="skewer" viewBox="0 0 150 26" aria-hidden="true">
+  <line x1="6" y1="13" x2="144" y2="13" stroke="#D2541E" stroke-width="1.6"/>
+  <path d="M144 13 135 9 135 17Z" fill="#D2541E"/>
+  <ellipse cx="52" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+  <ellipse cx="75" cy="13" rx="10" ry="7.5" fill="#a5542f"/>
+  <ellipse cx="98" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+</svg></div>
+
+<!-- ============ TERRACE ============ -->
+<section id="terrace">
+  <div class="wrap">
+    <div class="terr">
+      <div class="txt rv">
+        <p class="eyebrow">Летом на воздухе</p>
+        <h2>Тёплая летняя терраса для своих</h2>
+        <p>Веранда под гирляндами, зелень, приятная музыка. Хорошее место, чтобы собраться компанией, отметить встречу или просто вкусно поужинать на воздухе. Бронируйте стол заранее, особенно на выходные.</p>
+        <a class="btn btn-wa" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%20%D0%BD%D0%B0%20%D0%BB%D0%B5%D1%82%D0%BD%D0%B5%D0%B9%20%D1%82%D0%B5%D1%80%D1%80%D0%B0%D1%81%D0%B5" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.3.1.9-.1 1.4Z"/></svg>
+          Забронировать террасу
+        </a>
+      </div>
+      <div class="pics rv">
+        <img src="assets/terrace-evening.jpg" loading="lazy" alt="Летняя терраса Шашлычного двора вечером с гирляндами">
+        <img src="assets/terrace.jpg" loading="lazy" alt="Веранда с зеленью и деревянными столами">
+        <img src="assets/interior.jpg" loading="lazy" alt="Зал и барная стойка Шашлычного двора">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><svg class="skewer" viewBox="0 0 150 26" aria-hidden="true">
+  <line x1="6" y1="13" x2="144" y2="13" stroke="#D2541E" stroke-width="1.6"/>
+  <path d="M144 13 135 9 135 17Z" fill="#D2541E"/>
+  <ellipse cx="52" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+  <ellipse cx="75" cy="13" rx="10" ry="7.5" fill="#a5542f"/>
+  <ellipse cx="98" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+</svg></div>
+
+<!-- ============ FIND ============ -->
+<section id="find">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Как найти</p>
+      <h2>Ждём вас на Абая, 198</h2>
+    </div>
+    <div class="find-grid">
+      <div class="info-card rv">
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg></div>
+          <div><div class="lbl">Адрес</div><div class="val">проспект Абая, 198<small>Алматы, Алмалинский район</small></div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></div>
+          <div><div class="lbl">Часы работы</div><div class="val">Ежедневно 11:00 - 01:00<small>кухня и терраса работают допоздна</small></div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.3.1.9-.1 1.4Z"/></svg></div>
+          <div><div class="lbl">Бронь и вопросы</div><div class="val">WhatsApp: +7 707 119 07 77<small>отвечаем быстро, бронируем стол</small></div></div>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-dark" style="width:100%;justify-content:center;margin-top:12px" href="https://2gis.kz/almaty/firm/9429940000916118" target="_blank" rel="noopener">Открыть в 2ГИС и построить маршрут</a>
+      </div>
+      <div class="map-wrap rv">
+        <iframe title="Карта: Шашлычный двор, проспект Абая 198" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=76.8695%2C43.2325%2C76.8817%2C43.2389&layer=mapnik&marker=43.235691%2C76.875577"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:320px">
+        <a class="brand" href="#top">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" style="width:38px;height:38px">
+            <rect width="32" height="32" rx="8" fill="#26221d"/>
+            <line x1="5" y1="16" x2="27" y2="16" stroke="#D2541E" stroke-width="2"/>
+            <path d="M27 16 22 13 22 19Z" fill="#D2541E"/>
+            <ellipse cx="11" cy="16" rx="3.2" ry="2.6" fill="#e07b3e"/>
+            <ellipse cx="18" cy="16" rx="3.2" ry="2.6" fill="#8a4a2c"/>
+          </svg>
+          <span><b style="color:#F4EBDD">Шашлычный двор</b><small>Абая 198 · Алматы</small></span>
+        </a>
+        <p>Кафе-шашлычная на проспекте Абая. Мясо на углях, летняя терраса и тёплая атмосфера для своих.</p>
+      </div>
+      <div class="fcol">
+        <h4>Меню</h4>
+        <a href="#menu">Шашлык и мангал</a>
+        <a href="#menu">Выпечка и хлеб</a>
+        <a href="#menu">Салаты и напитки</a>
+        <a href="#gallery">Фото кухни</a>
+      </div>
+      <div class="fcol">
+        <h4>Контакты</h4>
+        <a href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81" target="_blank" rel="noopener">WhatsApp: +7 707 119 07 77</a>
+        <div>проспект Абая, 198, Алматы</div>
+        <div>Ежедневно 11:00 - 01:00</div>
+        <a href="https://2gis.kz/almaty/firm/9429940000916118" target="_blank" rel="noopener">Профиль на 2ГИС · 4.3 ★</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© Шашлычный двор, Алматы. Все фото и отзывы взяты из профиля заведения на 2ГИС.</span>
+      <span>Бронь стола в WhatsApp</span>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile sticky CTA -->
+<div class="book-bar">
+  <a href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.3.1.9-.1 1.4Z"/></svg>
+    Забронировать стол в WhatsApp
+  </a>
+</div>
+
+<a class="fab" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.3.1.9-.1 1.4Z"/></svg>
+</a>
+
+<!-- schema.org -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Шашлычный двор",
+  "servesCuisine":["Шашлык","Кавказская","Кафе"],
+  "image":"https://shashlychnyy-dvor-site.vercel.app/assets/hero.jpg",
+  "url":"https://shashlychnyy-dvor-site.vercel.app/",
+  "telephone":"+77071190777",
+  "priceRange":"₸₸",
+  "address":{"@type":"PostalAddress","streetAddress":"проспект Абая, 198","addressLocality":"Алматы","addressCountry":"KZ"},
+  "geo":{"@type":"GeoCoordinates","latitude":43.235691,"longitude":76.875577},
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"01:00"}],
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.3","reviewCount":"694"},
+  "sameAs":["https://2gis.kz/almaty/firm/9429940000916118"]
+}
+</script>
+
+<script>
+  // reveal on scroll
+  var rvs=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    rvs.forEach(function(el){io.observe(el);});
+    // safety: never leave content hidden (anchor-jump / no-scroll landings)
+    setTimeout(function(){rvs.forEach(function(el){el.classList.add('in');});},1600);
+  } else {
+    rvs.forEach(function(el){el.classList.add('in');});
+  }
+</script>
+</body>
+</html>
