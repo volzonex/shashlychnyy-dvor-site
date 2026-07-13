@@ -85,7 +85,7 @@
   .hrate .stars{color:var(--ember)}
   .header-cta{display:inline-flex}
   @media(max-width:940px){ .hnav .lnk{display:none} .header-cta{display:none} }
-  /* Telegram/in-app browsers: sticky+blur header "ползёт" при инерц. скролле — на мобиле делаем шапку статичной без блюра (CTA держит нижняя плашка) */
+  /* Telegram/in-app browsers: sticky+blur header "ползёт" при инерц. скролле, на мобиле делаем шапку статичной без блюра (CTA держит нижняя плашка) */
   @media(max-width:860px){ header{position:static; background:var(--cream); backdrop-filter:none} }
 
   /* ---- hero split ---- */
@@ -141,6 +141,45 @@
   .menu-note p{margin:0; font-weight:600}
   .menu-note span{color:var(--smoke); font-weight:500; font-size:.96rem}
   @media(max-width:720px){ .menu-grid{grid-template-columns:1fr; gap:6px} .mcat{padding-top:18px} }
+
+  /* ---- hero hits (цены-хиты) ---- */
+  .hero-hits{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px}
+  .hit{display:inline-flex; align-items:baseline; gap:6px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:7px 14px; font-size:.82rem; font-weight:600; color:var(--cream)}
+  .hit b{font-family:'Bitter',serif; color:var(--ember2)}
+
+  /* ---- priced menu accordion ---- */
+  .macc-wrap{max-width:760px; margin:0 auto}
+  .macc{background:var(--card); border:1.5px solid var(--line); border-radius:16px; margin-bottom:12px; overflow:hidden; box-shadow:var(--shadow)}
+  .macc summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:16px 20px}
+  .macc summary::-webkit-details-marker{display:none}
+  .macc summary h3{font-family:'Bitter',serif; font-size:1.2rem; color:var(--ember); display:flex; align-items:center; gap:10px; margin:0}
+  .macc summary h3 svg{width:20px; height:20px; flex:none; color:var(--ember)}
+  .macc summary .cnt{margin-left:auto; color:var(--smoke); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700; white-space:nowrap}
+  .macc summary .chev{color:var(--ember); font-size:.8rem; transition:transform .25s; flex:none}
+  .macc[open] summary .chev{transform:rotate(90deg)}
+  .macc[open] summary{border-bottom:1px solid var(--line)}
+  .macc-body{padding:6px 20px 12px}
+  .macc .mrow .pr{font-family:'Bitter',serif; font-style:normal; color:var(--ember); font-weight:600; font-size:1rem}
+  .menu-foot{max-width:760px; margin:22px auto 0; text-align:center; color:var(--smoke); font-size:.92rem}
+  .menu-foot a{color:var(--ember); font-weight:600; border-bottom:1px solid rgba(210,84,30,.4)}
+
+  /* ---- акции ---- */
+  .promo-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:900px; margin:0 auto}
+  @media(max-width:680px){ .promo-grid{grid-template-columns:1fr} }
+  .promo{display:flex; gap:15px; align-items:flex-start; background:var(--coal); color:var(--cream); border-radius:18px; padding:24px 24px}
+  .promo .ic{width:44px; height:44px; border-radius:12px; background:rgba(210,84,30,.18); color:var(--ember2); display:grid; place-items:center; flex:none}
+  .promo .ic svg{width:23px; height:23px}
+  .promo h4{font-family:'Bitter',serif; font-size:1.2rem; color:#fff; margin:0 0 5px}
+  .promo p{margin:0; color:#c8bba9; font-size:.95rem}
+
+  /* ---- поводы ---- */
+  .pv-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media(max-width:760px){ .pv-grid{grid-template-columns:1fr} }
+  .pv{background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:28px 24px; text-align:center; box-shadow:var(--shadow)}
+  .pv .ic{width:52px; height:52px; border-radius:14px; background:rgba(210,84,30,.1); display:grid; place-items:center; margin:0 auto 16px; color:var(--ember)}
+  .pv .ic svg{width:26px; height:26px}
+  .pv h3{font-size:1.22rem; color:var(--coal); margin-bottom:8px}
+  .pv p{margin:0; color:var(--smoke); font-size:.96rem}
 
   /* ---- gallery ---- */
   #gallery{background:var(--coal); color:var(--cream)}
@@ -283,7 +322,12 @@
       <p class="lead">Шашлык из баранины, говядины и курицы, сочный люля-кебаб, горячее хачапури и летняя терраса. Сытно, тепло и как дома, для своих.</p>
       <div class="hero-badges">
         <span class="chip"><span class="stars">★★★★★</span> <b>4.3</b> · 694 отзыва на 2ГИС</span>
-        <span class="chip">Работаем каждый день до 01:00</span>
+        <span class="chip">11:00-01:00 · заказы до 00:00</span>
+      </div>
+      <div class="hero-hits">
+        <span class="hit">Люля кебаб <b>1 350 ₸</b></span>
+        <span class="hit">Антрекот из баранины <b>2 300 ₸</b></span>
+        <span class="hit">Шашлык из говядины <b>1 500 ₸</b></span>
       </div>
       <div class="hero-actions">
         <a class="btn btn-wa" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%20%D0%B2%20%C2%AB%D0%A8%D0%B0%D1%88%D0%BB%D1%8B%D1%87%D0%BD%D0%BE%D0%BC%20%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%C2%BB" target="_blank" rel="noopener">
@@ -314,49 +358,145 @@
     <div class="sec-head rv">
       <p class="eyebrow">Что готовим</p>
       <h2>Меню на живом огне</h2>
-      <p>Всё жарим на углях под заказ. Ниже, что чаще всего берут гости. Актуальный полный список и цены на сегодня подскажем в WhatsApp за минуту.</p>
+      <p>Готовим на углях под заказ. Ниже актуальное меню и цены заведения. Бронь стола и заказ в WhatsApp, принимаем до 00:00.</p>
     </div>
 
-    <div class="menu-grid rv">
-      <div class="mcat">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h13M17 12l-3-2M17 12l-3 2" stroke-linecap="round"/><circle cx="7" cy="12" r="2"/><circle cx="11" cy="12" r="2"/></svg>Шашлык с мангала</h3>
-        <div class="mrow"><span class="nm">Шашлык из баранины</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Шашлык из говядины</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Шашлык из курицы</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Шашлык из шампиньонов</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Люля-кебаб</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Рёбрышки и крылышки на углях</span><span class="dots"></span><span class="pr">по меню</span></div>
-      </div>
-
-      <div class="mcat">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke-linecap="round"/></svg>Выпечка и хлеб</h3>
-        <div class="mrow"><span class="nm">Хачапури по-аджарски</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Хачапури с сыром</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Пицца</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Лаваш свежий</span><span class="dots"></span><span class="pr">по меню</span></div>
-      </div>
-
-      <div class="mcat">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15h16a8 8 0 0 0-16 0Z"/><path d="M6 19h12" stroke-linecap="round"/></svg>Салаты и закуски</h3>
-        <div class="mrow"><span class="nm">Салат из свежих томатов</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Цезарь с лососем</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Овощи на гриле</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Соусы к мясу</span><span class="dots"></span><span class="pr">по меню</span></div>
-      </div>
-
-      <div class="mcat">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h11v4a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V8Z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2" /><path d="M8 3v2M11 3v2M14 3v2" stroke-linecap="round"/></svg>Напитки</h3>
-        <div class="mrow"><span class="nm">Чай по-ташкентски</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Разливное пиво</span><span class="dots"></span><span class="pr">по меню</span></div>
-        <div class="mrow"><span class="nm">Лимонады и соки</span><span class="dots"></span><span class="pr">по меню</span></div>
-      </div>
+    <div class="macc-wrap rv">
+      <details class="macc" open>
+        <summary><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h13M17 12l-3-2M17 12l-3 2" stroke-linecap="round"/><circle cx="7" cy="12" r="2"/><circle cx="11" cy="12" r="2"/></svg>Шашлык с мангала</h3><span class="cnt">22 позиции</span><span class="chev">❯</span></summary>
+        <div class="macc-body">
+          <div class="mrow"><span class="nm">Люля кебаб + лаваш (акция)</span><span class="dots"></span><span class="pr">1 350 ₸</span></div>
+          <div class="mrow"><span class="nm">Почки</span><span class="dots"></span><span class="pr">900 ₸</span></div>
+          <div class="mrow"><span class="nm">Сердце</span><span class="dots"></span><span class="pr">900 ₸</span></div>
+          <div class="mrow"><span class="nm">Филе курицы</span><span class="dots"></span><span class="pr">1 100 ₸</span></div>
+          <div class="mrow"><span class="nm">Крылышки</span><span class="dots"></span><span class="pr">1 100 ₸</span></div>
+          <div class="mrow"><span class="nm">Окорочка</span><span class="dots"></span><span class="pr">1 100 ₸</span></div>
+          <div class="mrow"><span class="nm">Скумбрия (половина)</span><span class="dots"></span><span class="pr">1 500 ₸</span></div>
+          <div class="mrow"><span class="nm">Печень в оболочке</span><span class="dots"></span><span class="pr">1 300 ₸</span></div>
+          <div class="mrow"><span class="nm">Овощи</span><span class="dots"></span><span class="pr">1 100 ₸</span></div>
+          <div class="mrow"><span class="nm">Шампиньоны</span><span class="dots"></span><span class="pr">1 200 ₸</span></div>
+          <div class="mrow"><span class="nm">Хан кебаб</span><span class="dots"></span><span class="pr">1 350 ₸</span></div>
+          <div class="mrow"><span class="nm">Говядина</span><span class="dots"></span><span class="pr">1 500 ₸</span></div>
+          <div class="mrow"><span class="nm">Утка</span><span class="dots"></span><span class="pr">1 100 ₸</span></div>
+          <div class="mrow"><span class="nm">Баранина</span><span class="dots"></span><span class="pr">1 550 ₸</span></div>
+          <div class="mrow"><span class="nm">Бараний курдюк и жир</span><span class="dots"></span><span class="pr">1 350 ₸</span></div>
+          <div class="mrow"><span class="nm">Семга стейк (200-250 гр)</span><span class="dots"></span><span class="pr">3 200 ₸</span></div>
+          <div class="mrow"><span class="nm">Ребрышки</span><span class="dots"></span><span class="pr">2 100 ₸</span></div>
+          <div class="mrow"><span class="nm">Антрекот из баранины</span><span class="dots"></span><span class="pr">2 300 ₸</span></div>
+          <div class="mrow"><span class="nm">Форель (1 рыба 300-400 гр)</span><span class="dots"></span><span class="pr">2 700 ₸</span></div>
+          <div class="mrow"><span class="nm">Соус красный / белый</span><span class="dots"></span><span class="pr">300 ₸</span></div>
+          <div class="mrow"><span class="nm">Кетчуп / майонез</span><span class="dots"></span><span class="pr">300 ₸</span></div>
+          <div class="mrow"><span class="nm">Соус сырный</span><span class="dots"></span><span class="pr">500 ₸</span></div>
+        </div>
+      </details>
+      <details class="macc">
+        <summary><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>Солнечная Грузия</h3><span class="cnt">6 позиций</span><span class="chev">❯</span></summary>
+        <div class="macc-body">
+          <div class="mrow"><span class="nm">Хачапури фирменный (тройной сыр)</span><span class="dots"></span><span class="pr">3 350 ₸</span></div>
+          <div class="mrow"><span class="nm">Хачапури «Шашлычный двор»</span><span class="dots"></span><span class="pr">3 350 ₸</span></div>
+          <div class="mrow"><span class="nm">По-мегрельски</span><span class="dots"></span><span class="pr">2 950 ₸</span></div>
+          <div class="mrow"><span class="nm">По-аджарски</span><span class="dots"></span><span class="pr">2 890 ₸</span></div>
+          <div class="mrow"><span class="nm">Хычина с сыром</span><span class="dots"></span><span class="pr">1 890 ₸</span></div>
+          <div class="mrow"><span class="nm">Хычина с зеленью</span><span class="dots"></span><span class="pr">1 890 ₸</span></div>
+        </div>
+      </details>
+      <details class="macc">
+        <summary><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M6 15.5h12" stroke-linecap="round"/></svg>Салаты</h3><span class="cnt">15 позиций</span><span class="chev">❯</span></summary>
+        <div class="macc-body">
+          <div class="mrow"><span class="nm">Цезарь креветки</span><span class="dots"></span><span class="pr">2 800 ₸</span></div>
+          <div class="mrow"><span class="nm">Шашлычный двор от шеф-повара</span><span class="dots"></span><span class="pr">2 700 ₸</span></div>
+          <div class="mrow"><span class="nm">Женский каприз</span><span class="dots"></span><span class="pr">2 700 ₸</span></div>
+          <div class="mrow"><span class="nm">Цезарь семга</span><span class="dots"></span><span class="pr">2 900 ₸</span></div>
+          <div class="mrow"><span class="nm">Цезарь куриный</span><span class="dots"></span><span class="pr">2 400 ₸</span></div>
+          <div class="mrow"><span class="nm">Малибу</span><span class="dots"></span><span class="pr">2 400 ₸</span></div>
+          <div class="mrow"><span class="nm">Сельдь под шубой</span><span class="dots"></span><span class="pr">2 300 ₸</span></div>
+          <div class="mrow"><span class="nm">Греческий</span><span class="dots"></span><span class="pr">2 300 ₸</span></div>
+          <div class="mrow"><span class="nm">Гнездо глухаря</span><span class="dots"></span><span class="pr">2 100 ₸</span></div>
+          <div class="mrow"><span class="nm">Пекинский</span><span class="dots"></span><span class="pr">2 500 ₸</span></div>
+          <div class="mrow"><span class="nm">Оливье</span><span class="dots"></span><span class="pr">2 200 ₸</span></div>
+          <div class="mrow"><span class="nm">Чабан</span><span class="dots"></span><span class="pr">1 650 ₸</span></div>
+          <div class="mrow"><span class="nm">Овощи по-домашнему</span><span class="dots"></span><span class="pr">1 750 ₸</span></div>
+          <div class="mrow"><span class="nm">Ачичук</span><span class="dots"></span><span class="pr">1 750 ₸</span></div>
+          <div class="mrow"><span class="nm">Нежность</span><span class="dots"></span><span class="pr">1 900 ₸</span></div>
+        </div>
+      </details>
+      <details class="macc">
+        <summary><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg>Холодные закуски</h3><span class="cnt">7 позиций</span><span class="chev">❯</span></summary>
+        <div class="macc-body">
+          <div class="mrow"><span class="nm">Дружба народов (ассорти на 5 чел)</span><span class="dots"></span><span class="pr">6 000 ₸</span></div>
+          <div class="mrow"><span class="nm">Рыбное ассорти</span><span class="dots"></span><span class="pr">4 650 ₸</span></div>
+          <div class="mrow"><span class="nm">Мясное ассорти</span><span class="dots"></span><span class="pr">4 550 ₸</span></div>
+          <div class="mrow"><span class="nm">Ассорти домашних солений</span><span class="dots"></span><span class="pr">2 250 ₸</span></div>
+          <div class="mrow"><span class="nm">Закуска к водке</span><span class="dots"></span><span class="pr">2 350 ₸</span></div>
+          <div class="mrow"><span class="nm">Кавказское ассорти</span><span class="dots"></span><span class="pr">2 900 ₸</span></div>
+          <div class="mrow"><span class="nm">Русская закуска</span><span class="dots"></span><span class="pr">2 200 ₸</span></div>
+        </div>
+      </details>
+      <details class="macc">
+        <summary><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c1.2 3 4.5 4.2 4.5 8.2a4.5 4.5 0 0 1-9 0c0-1.2.5-2.2 1.2-3.2 1 1.3 2.3 1.1 2.3-.2.2-2.2-1-3.2 1-4.8Z"/></svg>Горячие закуски</h3><span class="cnt">3 позиции</span><span class="chev">❯</span></summary>
+        <div class="macc-body">
+          <div class="mrow"><span class="nm">Бадриджани (6 кусочков)</span><span class="dots"></span><span class="pr">1 600 ₸</span></div>
+          <div class="mrow"><span class="nm">Шампиньоны на кеци</span><span class="dots"></span><span class="pr">2 250 ₸</span></div>
+          <div class="mrow"><span class="nm">Мини чебуреки с ягненком (5 шт + соус)</span><span class="dots"></span><span class="pr">1 750 ₸</span></div>
+        </div>
+      </details>
+      <details class="macc">
+        <summary><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12c3-4.5 9-5.5 14-3.2 1.8.8 3.5 2.4 4 3.2-.5.8-2.2 2.4-4 3.2C12 17.5 6 16.5 3 12Z"/><path d="M21 12c1 .5 1.8 1.4 2 2.5M21 12c1-.5 1.8-1.4 2-2.5" stroke-linecap="round"/><circle cx="8" cy="11" r=".8" fill="currentColor" stroke="none"/></svg>Рыба</h3><span class="cnt">2 позиции</span><span class="chev">❯</span></summary>
+        <div class="macc-body">
+          <div class="mrow"><span class="nm">Сазан жареный</span><span class="dots"></span><span class="pr">2 300 ₸</span></div>
+          <div class="mrow"><span class="nm">Судак жареный</span><span class="dots"></span><span class="pr">2 300 ₸</span></div>
+        </div>
+      </details>
+      <details class="macc">
+        <summary><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 12a4 4 0 0 1 4-4h6a4 4 0 0 1 0 8H9a4 4 0 0 1-4-4Z"/><path d="M9.5 8.5 8.5 16M13 8.5 12 16" stroke-linecap="round"/></svg>Хлеб и соусы</h3><span class="cnt">4 позиции</span><span class="chev">❯</span></summary>
+        <div class="macc-body">
+          <div class="mrow"><span class="nm">Хлебная корзина</span><span class="dots"></span><span class="pr">500 ₸</span></div>
+          <div class="mrow"><span class="nm">Лепешка на мангале</span><span class="dots"></span><span class="pr">350 ₸</span></div>
+          <div class="mrow"><span class="nm">Лепешка хлеб</span><span class="dots"></span><span class="pr">280 ₸</span></div>
+          <div class="mrow"><span class="nm">Лаваш</span><span class="dots"></span><span class="pr">200 ₸</span></div>
+        </div>
+      </details>
     </div>
+    <p class="menu-foot rv">Актуальное меню и цены заведения (по 2ГИС). Бронь стола и заказ в WhatsApp, принимаем до 00:00. <a href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%D0%B2%20%C2%AB%D0%A8%D0%B0%D1%88%D0%BB%D1%8B%D1%87%D0%BD%D0%BE%D0%BC%20%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%C2%BB" target="_blank" rel="noopener">Написать в WhatsApp →</a></p>
+  </div>
+</section>
 
-    <div class="menu-note rv">
-      <p>Полное меню и цены на сегодня</p>
-      <span>Напишите в WhatsApp, пришлём актуальный список и забронируем стол</span>
-      <a class="btn btn-dark" style="margin-left:auto" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%8B" target="_blank" rel="noopener">Меню в WhatsApp</a>
+<div class="divider"><svg class="skewer" viewBox="0 0 150 26" aria-hidden="true">
+  <line x1="6" y1="13" x2="144" y2="13" stroke="#D2541E" stroke-width="1.6"/>
+  <path d="M144 13 135 9 135 17Z" fill="#D2541E"/>
+  <ellipse cx="52" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+  <ellipse cx="75" cy="13" rx="10" ry="7.5" fill="#a5542f"/>
+  <ellipse cx="98" cy="13" rx="10" ry="7.5" fill="#8a4a2c"/>
+</svg></div>
+
+<!-- ============ АКЦИИ ============ -->
+<section id="promo">
+  <div class="wrap">
+    <div class="sec-head rv" style="text-align:center;margin-inline:auto">
+      <p class="eyebrow">Акции</p>
+      <h2>Выгоднее компанией</h2>
     </div>
+    <div class="promo-grid rv">
+      <div class="promo"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8S10 3 7.5 4.5 9.5 8 12 8ZM12 8s2-5 4.5-3.5S14.5 8 12 8Z"/></svg></div><div><h4>Шашлыки 10 + 3</h4><p>Заказываете 10 шампуров, ещё 3 готовим в подарок.</p></div></div>
+      <div class="promo"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 21h16v-7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3Z"/><path d="M4 16c1.4 1.6 3 1.6 4 0s2.6-1.6 4 0 3 1.6 4 0" stroke-linecap="round"/><path d="M12 4v4M9.5 5.5 12 4l2.5 1.5" stroke-linecap="round"/></svg></div><div><h4>Имениннику 10% и шампанское</h4><p>Скидка 10% и бутылка шампанского при счёте от 25 000 ₸.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОВОДЫ ============ -->
+<section id="povody" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Поводы</p>
+      <h2>Соберём стол под ваше событие</h2>
+      <p>Банкеты, корпоративы, дни рождения, всё по-домашнему и сытно. Забронируем зал или террасу и подскажем меню под компанию.</p>
+    </div>
+    <div class="pv-grid rv">
+      <div class="pv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3v8m0 0a3 3 0 0 0 3-3V3M7 11v10M17 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4 2.5-1 2.5-4-1-5-2.5-5Zm0 9v9" stroke-linecap="round"/></svg></div><h3>Банкеты</h3><p>Большой стол на компанию, ассорти и горячее на всех, спокойно и сытно.</p></div>
+      <div class="pv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0" stroke-linecap="round"/><path d="M16 6.5a3 3 0 0 1 0 5.4M17.5 20a5 5 0 0 0-3-4.6" stroke-linecap="round"/></svg></div><h3>Корпоративы</h3><p>Зал или летняя терраса под коллектив, мясо на углях и щедрые порции.</p></div>
+      <div class="pv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 21h16v-7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3Z"/><path d="M4 16c1.4 1.6 3 1.6 4 0s2.6-1.6 4 0 3 1.6 4 0" stroke-linecap="round"/><path d="M8 4.5c0 1-1.5 1-1.5 0M12 4c0 1-1.5 1-1.5 0M16 4.5c0 1-1.5 1-1.5 0"/></svg></div><h3>Дни рождения</h3><p>Отметим по-домашнему, имениннику скидка 10% и шампанское от 25 000 ₸.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:32px" class="rv"><a class="btn btn-wa" href="https://wa.me/77071190777?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%B5%D1%82%20%D0%B8%D0%BB%D0%B8%20%D0%BC%D0%B5%D1%80%D0%BE%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B8%D0%B5%20%D0%B2%20%C2%AB%D0%A8%D0%B0%D1%88%D0%BB%D1%8B%D1%87%D0%BD%D0%BE%D0%BC%20%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%C2%BB" target="_blank" rel="noopener">Обсудить в WhatsApp</a></div>
   </div>
 </section>
 
